@@ -3,6 +3,30 @@ Finally a quality programming language
 
 Written by Milo Turner & Zachery Casey
 
+# Example
+
+```
+# cat test.ql
+
+include(`stdio.ql')
+
+main :: -> int
+main = {
+    puts("Hello world!")
+    0
+}
+
+# qcc -c -I ../stdlib test.ql
+Compiling...
+Completed with code 0
+
+# ls
+a.out  qcc  test.ql
+
+# ./a.out
+Hello world!
+```
+
 # Compiler
 Compiles to C or uses `cc` to compile to a binary.
 
