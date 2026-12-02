@@ -8,7 +8,7 @@ module STR = BatString
 (******************* OPTS PARSING / CONFIG *******************)
            
 let out_opt = OP.StdOpt.str_option ~metavar:"FILE" ();;
-let m4I_opt = OP.StdOpt.str_option ~metavar:"PATH" ();;
+let m4I_opt = OP.StdOpt.str_option ~default:"." ~metavar:"PATH" ();;
 let compile_opt = OP.StdOpt.store_true ();;
 let macro_opt = OP.StdOpt.store_false ();;
 
@@ -119,7 +119,7 @@ let compile_cc output =
 (******************* MAIN / COMPILING *******************)
 
 let read_surface input =
-  let lexbuf = Lexing.from_input input in
+  let lexbuf = Lexing.from_string (IO.read_all input) in
   try
     Parser.prog Lexer.token lexbuf
   with
