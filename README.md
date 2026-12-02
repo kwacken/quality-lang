@@ -6,7 +6,7 @@ Written by Milo Turner & Zachery Casey
 # Example
 
 ```
-# cat test.ql
+# cat example/hello.ql
 
 include(`stdio.ql')
 
@@ -16,12 +16,12 @@ main = {
     0
 }
 
-# qcc -c -I ../stdlib test.ql
+# ./qcc -c -I stdlib example/hello.ql
 Compiling...
 Completed with code 0
 
 # ls
-a.out  qcc  test.ql
+a.out  qcc
 
 # ./a.out
 Hello world!
